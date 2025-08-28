@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekologiya Markazi - Tabiatni Himoya Qilaylik</title>
+    <meta name="description" content="Ekologik muammolar va ularning yechimlari haqida ma'lumot. Tabiatni himoya qilish uchun birgalikda harakat qilaylik.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #10b981;
+            --secondary-color: #059669;
+            --accent-color: #34d399;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --bg-color: #ffffff;
+            --surface-color: #f8fafc;
+            --text-color: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-large: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-danger: linear-gradient(135deg, var(--danger-color), #dc2626);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-color: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+            --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-medium: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            --shadow-large: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Enhanced Header */
+        header {
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] header {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        header.scrolled {
+            box-shadow: var(--shadow-medium);
+            backdrop-filter: blur(20px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo::before {
+            content: '🌱';
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            left: 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--gradient-primary);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .theme-toggle:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Enhanced Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .section {
+            display: none;
+            min-height: calc(100vh - 80px);
+            padding: 2rem 0;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-large);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255,255,255,0.12) 0%, transparent 50%);
+            animation: heroFloat 12s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(1deg) scale(1.02); }
+            50% { transform: translateY(-10px) rotate(-0.5deg) scale(1.01); }
+            75% { transform: translateY(-20px) rotate(0.5deg) scale(1.03); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: slideInUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #f0f9ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            animation: slideInUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s both;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(80px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary-color);
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: slideInUp 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: #f0f9ff;
+        }
+
+        /* Real-time Statistics Dashboard */
+        .stats-dashboard {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-danger);
+            animation: pulse-danger 3s infinite;
+        }
+
+        @keyframes pulse-danger {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .stats-dashboard h3 {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--danger-color);
+            margin-bottom: 2rem;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .live-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card.danger {
+            border-color: var(--danger-color);
+        }
+
+        .stat-card.warning {
+            border-color: var(--warning-color);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-large);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--danger-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Interactive Environmental Calculator */
+        .calculator-section {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .calculator-card {
+            background: var(--bg-color);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+            border-color: var(--primary-color);
+        }
+
+        .calculator-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--surface-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .calculator-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+            transform: scale(1.02);
+        }
+
+        .calculator-result {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .calculator-result.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Enhanced Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-large);
+            border-color: var(--primary-color);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            display: block;
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(10deg);
+            filter: drop-shadow(0 10px 20px rgba(16, 185, 129, 0.3));
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        /* Progress Bars */
+        .progress-section {
+            margin: 3rem 0;
+        }
+
+        .progress-item {
+            margin: 2rem 0;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-danger);
+            border-radius: 6px;
+            transition: width 2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Enhanced Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 3rem auto;
+            background: var(--surface-color);
+            padding: 4rem;
+            border-radius: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-large);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.1);
+            transform: translateY(-3px) scale(1.01);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Enhanced Footer */
+        footer {
+            background: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            text-align: center;
+            margin-top: 5rem;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo::before {
+            content: '🌍';
+            font-size: 2.5rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            font-size: 2rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 1rem;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.3) rotate(15deg);
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-large);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Notification System */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            z-index: 10000;
+            max-width: 400px;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: var(--shadow-large);
+            cursor: pointer;
+        }
+
+        .notification.success {
+            background: var(--gradient-primary);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--surface-color);
+                flex-direction: column;
+                padding: 2rem;
+                border-top: 1px solid var(--border-color);
+                box-shadow: var(--shadow-medium);
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                color: var(--text-color);
+                font-size: 1.8rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            
+            .mobile-menu-btn:hover {
+                transform: scale(1.1);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .live-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .contact-form {
+                padding: 2.5rem;
+                margin: 2rem 1rem;
+            }
+            
+            .card {
+                padding: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 0;
+                margin-bottom: 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .social-links {
+                gap: 1rem;
+            }
+            
+            .social-links a {
+                font-size: 1.5rem;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        /* Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-animation {
+            animation-delay: var(--delay, 0s);
+        }
+
+        /* Particle Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 20s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particle Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">Ekologiya Markazi</a>
+            
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home', this)" class="active">Bosh sahifa</a></li>
+                <li><a href="#" onclick="showSection('problems', this)">Muammolar</a></li>
+                <li><a href="#" onclick="showSection('solutions', this)">Yechimlar</a></li>
+                <li><a href="#" onclick="showSection('contact', this)">Aloqa</a></li>
+            </ul>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" aria-label="Mavzu o'zgartirish">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()" style="display: none;">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <!-- Hero Section -->
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Tabiatni Himoya Qilaylik</h1>
+                        <p>Bizning sayyoramizni saqlab qolish uchun birgalikda harakat qilaylik. Ekologik muammolarni hal qilish va barqaror kelajak yaratish yo'lida qo'shiling.</p>
+                        <button class="cta-button" onclick="showSection('solutions', document.querySelector('[onclick*=solutions]'))">
+                            Yechimlarni Ko'rish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Real-time Environmental Damage Statistics -->
+                <div class="stats-dashboard animate-on-scroll">
+                    <h3>🚨 Hozirgi Paytda Ekologik Zarar</h3>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                        Bu statistikalar har soniyada yangilanadi va haqiqiy ekologik zararni ko'rsatadi
+                    </p>
+                    
+                    <div class="live-stats">
+                        <div class="stat-card danger">
+                            <div class="stat-icon">🏭</div>
+                            <span class="stat-number" id="co2-counter" data-target="45000000">0</span>
+                            <div class="stat-label">Tonna CO₂ / Yil</div>
+                        </div>
+                        
+                        <div class="stat-card danger">
+                            <div class="stat-icon">🌳</div>
+                            <span class="stat-number" id="tree-counter" data-target="15000000">0</span>
+                            <div class="stat-label">Daraxt Kesildi / Yil</div>
+                        </div>
+                        
+                        <div class="stat-card warning">
+                            <div class="stat-icon">💧</div>
+                            <span class="stat-number" id="water-counter" data-target="2000000">0</span>
+                            <div class="stat-label">Litr Suv Iflos / Kun</div>
+                        </div>
+                        
+                        <div class="stat-card danger">
+                            <div class="stat-icon">🗑️</div>
+                            <span class="stat-number" id="waste-counter" data-target="300000">0</span>
+                            <div class="stat-label">Tonna Chiqindi / Kun</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environmental Impact Calculator -->
+                <div class="calculator-section animate-on-scroll">
+                    <div class="section-header">
+                        <h2>Ekologik Ta'sir Kalkulyatori</h2>
+                        <p>Sizning kundalik faoliyatingiz tabiatga qanday ta'sir qilishini hisoblang</p>
+                    </div>
+                    
+                    <div class="calculator-grid">
+                        <div class="calculator-card">
+                            <h4>Karbon Izingizni Hisoblang</h4>
+                            <input type="number" class="calculator-input" id="car-km" placeholder="Kunlik avtomobil km" oninput="calculateCarbon()">
+                            <input type="number" class="calculator-input" id="electricity" placeholder="Oylik elektr (kWh)" oninput="calculateCarbon()">
+                            <div class="calculator-result" id="carbon-result"></div>
+                        </div>
+                        
+                        <div class="calculator-card">
+                            <h4>Suv Sarfini Hisoblang</h4>
+                            <input type="number" class="calculator-input" id="shower-time" placeholder="Dush vaqti (daqiqa)" oninput="calculateWater()">
+                            <input type="number" class="calculator-input" id="washing" placeholder="Kir yuvish (haftalik)" oninput="calculateWater()">
+                            <div class="calculator-result" id="water-result"></div>
+                        </div>
+                        
+                        <div class="calculator-card">
+                            <h4>Chiqindi Miqdorini Hisoblang</h4>
+                            <input type="number" class="calculator-input" id="plastic-bottles" placeholder="Plastik shisha (kunlik)" oninput="calculateWaste()">
+                            <input type="number" class="calculator-input" id="food-waste" placeholder="Oziq-ovqat chiqindi (kg/hafta)" oninput="calculateWaste()">
+                            <div class="calculator-result" id="waste-result"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Environmental Progress Bars -->
+                <div class="progress-section animate-on-scroll">
+                    <div class="section-header">
+                        <h2>Global Ekologik Holat</h2>
+                        <p>Dunyodagi asosiy ekologik ko'rsatkichlar</p>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Havo Ifloslanishi</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Suv Ifloslanishi</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>O'rmon Yo'qolishi</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Plastik Chiqindi</span>
+                            <span>89%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 89%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Problems Section -->
+        <section id="problems" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Ekologik Muammolar</h2>
+                    <p>Bizning sayyoramiz duch kelayotgan asosiy ekologik muammolar va ularning oqibatlari</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🏭</div>
+                        <h3>Havo Ifloslanishi</h3>
+                        <p>Sanoat korxonalari va transport vositalari atmosferaga zararli gazlar chiqarib, havo sifatini yomonlashtirmoqda. Bu inson salomatligiga va iqlim o'zgarishiga salbiy ta'sir ko'rsatadi.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">💧</div>
+                        <h3>Suv Ifloslanishi</h3>
+                        <p>Sanoat chiqindilari va maishiy axlat suvlarni ifloslantirmoqda. Toza suv tanqisligi global muammoga aylanib bormoqda va millionlab odamning hayotiga xavf solmoqda.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🌳</div>
+                        <h3>O'rmonlarning Yo'qolishi</h3>
+                        <p>Har yili millionlab gektar o'rmon yo'q qilinmoqda. Bu biodiversitetning kamayishi, iqlim o'zgarishi va ekotizimlarning buzilishiga olib kelmoqda.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🗑️</div>
+                        <h3>Chiqindi Muammosi</h3>
+                        <p>Plastik va boshqa qayta ishlanmaydigan chiqindilar tabiatni ifloslantirmoqda. Okeanlar plastik bilan to'lib ketmoqda va hayvonlar hayotiga xavf solmoqda.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🌡️</div>
+                        <h3>Global Isish</h3>
+                        <p>Issiqxona gazlari tufayli Yer harorati ortib bormoqda. Bu muzliklar erishi, dengiz sathi ko'tarilishi va ekstremal ob-havo hodisalariga olib kelmoqda.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🐾</div>
+                        <h3>Biodiversitet Yo'qolishi</h3>
+                        <p>Ko'plab hayvon va o'simlik turlari yo'q bo'lib ketish xavfi ostida. Ekotizimlarning buzilishi tabiat muvozanatini buzmoqda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section id="solutions" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Ekologik Yechimlar</h2>
+                    <p>Tabiatni himoya qilish va barqaror kelajak yaratish uchun amaliy yechimlar</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">♻️</div>
+                        <h3>Qayta Ishlash</h3>
+                        <p>Chiqindilarni to'g'ri ajratish va qayta ishlash orqali tabiatni himoya qilish mumkin. Plastik, qog'oz va metall buyumlarni qayta ishlatish muhim ahamiyatga ega.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🌱</div>
+                        <h3>Daraxt Ekish</h3>
+                        <p>Daraxt ekish va o'rmonlarni tiklash karbon dioksidni kamaytiradi va biodiversitetni saqlaydi. Har bir daraxt bizning kelajagimiz uchun muhim.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">⚡</div>
+                        <h3>Qayta Tiklanadigan Energiya</h3>
+                        <p>Quyosh, shamol va suv energiyasidan foydalanish fossil yoqilg'iga alternativa bo'ladi. Toza energiya kelajak uchun kalit hisoblanadi.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🚲</div>
+                        <h3>Ekologik Transport</h3>
+                        <p>Velosiped, jamoat transporti yoki elektr avtomobillardan foydalanish havo ifloslanishini kamaytiradi va sog'lom muhit yaratadi.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">💧</div>
+                        <h3>Suv Tejash</h3>
+                        <p>Suvni tejash va ifloslanishdan himoya qilish muhim. Suv - hayot manbai va uni asrash bizning burchimizdir.</p>
+                    </div>
+                    
+                    <div class="card animate-on-scroll">
+                        <div class="card-icon">🏡</div>
+                        <h3>Ekologik Turmush</h3>
+                        <p>Kundalik hayotda ekologik mahsulotlardan foydalanish, energiya tejash va tabiatga zarar yetkazmaydigan turmush tarzini tanlash.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Biz Bilan Bog'laning</h2>
+                    <p>Ekologik loyihalar va takliflar bo'yicha biz bilan hamkorlik qiling</p>
+                </div>
+                
+                <form class="contact-form animate-on-scroll" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Ismingiz</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email manzilingiz</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Xabaringiz</label>
+                        <textarea id="message" name="message" required placeholder="Ekologik loyihalar, takliflar yoki savollaringizni yozing..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Xabar Yuborish</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Ekologiya Markazi</div>
+                <p class="footer-description">
+                    Tabiatni himoya qilish va barqaror kelajak yaratish yo'lida birgalikda harakat qilaylik. 
+                    Har bir kichik qadam katta o'zgarishlarga olib keladi.
+                </p>
+                
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="YouTube">📺</a>
+                    <a href="#" aria-label="Telegram">✈️</a>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Ekologiya Markazi. Barcha huquqlar himoyalangan. Tabiatni asraylik! 🌍</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global Variables
+        let currentSection = 'home';
+        let isAnimating = false;
+        let scrollTimeout;
+        let particleCount = 0;
+
+        // Enhanced Theme Management
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+                showNotification('Yorug\' rejim yoqildi ☀️', 'success');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+                showNotification('Qorong\'u rejim yoqildi 🌙', 'success');
+            }
+            
+            // Add theme transition effect
+            body.style.transition = 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            setTimeout(() => {
+                body.style.transition = '';
+            }, 400);
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('theme-icon');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.body.setAttribute('data-theme', 'dark');
+                if (themeIcon) themeIcon.textContent = '☀️';
+            } else {
+                if (themeIcon) themeIcon.textContent = '🌙';
+            }
+        }
+
+        // Enhanced Section Navigation
+        function showSection(sectionName, element) {
+            if (isAnimating || currentSection === sectionName) return;
+            
+            isAnimating = true;
+            
+            // Hide all sections with enhanced fade out
+            const sections = document.querySelectorAll('.section');
+            const activeSection = document.querySelector('.section.active');
+            
+            if (activeSection) {
+                activeSection.style.opacity = '0';
+                activeSection.style.transform = 'translateY(-30px) scale(0.95)';
+                
+                setTimeout(() => {
+                    activeSection.classList.remove('active');
+                    
+                    // Show new section with enhanced animation
+                    const newSection = document.getElementById(sectionName);
+                    if (newSection) {
+                        newSection.classList.add('active');
+                        newSection.style.opacity = '0';
+                        newSection.style.transform = 'translateY(30px) scale(0.95)';
+                        
+                        setTimeout(() => {
+                            newSection.style.opacity = '1';
+                            newSection.style.transform = 'translateY(0) scale(1)';
+                            isAnimating = false;
+                        }, 100);
+                    }
+                }, 300);
+            } else {
+                document.getElementById(sectionName).classList.add('active');
+                isAnimating = false;
+            }
+            
+            // Update active nav link with enhanced animation
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                link.style.transform = 'scale(1)';
+            });
+            if (element) {
+                element.classList.add('active');
+                element.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 200);
+            }
+            
+            currentSection = sectionName;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            closeMobileMenu();
+            
+            setTimeout(() => {
+                animateOnScroll();
+                addStaggerAnimation();
+                if (sectionName === 'home') {
+                    startLiveCounters();
+                }
+            }, 400);
+            
+            updatePageTitle(sectionName);
+        }
+
+        function updatePageTitle(sectionName) {
+            const titles = {
+                'home': 'Bosh sahifa - Ekologiya Markazi 🌱',
+                'problems': 'Muammolar - Ekologiya Markazi 🚨',
+                'solutions': 'Yechimlar - Ekologiya Markazi ♻️',
+                'contact': 'Aloqa - Ekologiya Markazi 📞'
+            };
+            document.title = titles[sectionName] || 'Ekologiya Markazi 🌍';
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            navLinks.classList.toggle('active');
+            menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            
+            // Add animation
+            if (navLinks.classList.contains('active')) {
+                navLinks.style.animation = 'slideDown 0.3s ease-out';
+            }
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuBtn.textContent = '☰';
+            }
+        }
+
+        // Enhanced Form Handling
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const submitBtn = event.target.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            // Enhanced loading state
+            submitBtn.innerHTML = '<span class="loading"></span> Yuborilmoqda...';
+            submitBtn.disabled = true;
+            submitBtn.style.transform = 'scale(0.95)';
+            
+            const formData = new FormData(event.target);
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                message: formData.get('message')
+            };
+            
+            if (!validateForm(data)) {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.transform = 'scale(1)';
+                return;
+            }
+            
+            // Simulate enhanced form submission
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.transform = 'scale(1)';
+                
+                showNotification(`🎉 Rahmat, ${data.name}! Sizning xabaringiz muvaffaqiyatli yuborildi. 24 soat ichida javob beramiz.`, 'success');
+                
+                event.target.reset();
+                animateFormReset(event.target);
+                storeFormSubmission(data);
+                
+            }, 2500);
+        }
+
+        function validateForm(data) {
+            const errors = [];
+            
+            if (!data.name || data.name.trim().length < 2) {
+                errors.push('❌ Ism kamida 2 ta belgidan iborat bo\'lishi kerak');
+            }
+            
+            if (!data.email || !isValidEmail(data.email)) {
+                errors.push('❌ To\'g\'ri email manzilini kiriting');
+            }
+            
+            if (!data.message || data.message.trim().length < 10) {
+                errors.push('❌ Xabar kamida 10 ta belgidan iborat bo\'lishi kerak');
+            }
+            
+            if (errors.length > 0) {
+                showNotification(errors.join('\n'), 'error');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function animateFormReset(form) {
+            const inputs = form.querySelectorAll('input, textarea');
+            inputs.forEach((input, index) => {
+                setTimeout(() => {
+                    input.style.transform = 'scale(0.9)';
+                    input.style.opacity = '0.5';
+                    setTimeout(() => {
+                        input.style.transform = 'scale(1)';
+                        input.style.opacity = '1';
+                    }, 150);
+                }, index * 100);
+            });
+        }
+
+        function storeFormSubmission(data) {
+            const submissions = JSON.parse(localStorage.getItem('formSubmissions') || '[]');
+            submissions.push({
+                ...data,
+                timestamp: new Date().toISOString(),
+                id: Date.now()
+            });
+            localStorage.setItem('formSubmissions', JSON.stringify(submissions));
+        }
+
+        // Enhanced Live Counters
+        function startLiveCounters() {
+            const counters = [
+                { id: 'co2-counter', increment: 1427, max: 45000000 },
+                { id: 'tree-counter', increment: 475, max: 15000000 },
+                { id: 'water-counter', increment: 63, max: 2000000 },
+                { id: 'waste-counter', increment: 9, max: 300000 }
+            ];
+            
+            counters.forEach(counter => {
+                const element = document.getElementById(counter.id);
+                if (element) {
+                    let current = parseInt(element.textContent) || 0;
+                    
+                    setInterval(() => {
+                        current += counter.increment;
+                        if (current > counter.max) current = 0;
+                        element.textContent = current.toLocaleString();
+                        
+                        // Add pulse effect
+                        element.style.transform = 'scale(1.05)';
+                        setTimeout(() => {
+                            element.style.transform = 'scale(1)';
+                        }, 200);
+                    }, 1000);
+                }
+            });
+        }
+
+        // Environmental Calculators
+        function calculateCarbon() {
+            const carKm = parseFloat(document.getElementById('car-km').value) || 0;
+            const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+            
+            const carEmission = carKm * 0.21 * 365; // kg CO2 per year
+            const electricityEmission = electricity * 0.5 * 12; // kg CO2 per year
+            const total = carEmission + electricityEmission;
+            
+            const result = document.getElementById('carbon-result');
+            if (total > 0) {
+                result.textContent = `Sizning yillik karbon izi: ${total.toFixed(1)} kg CO₂`;
+                result.classList.add('show');
+                
+                if (total > 5000) {
+                    result.style.background = 'var(--gradient-danger)';
+                } else if (total > 2000) {
+                    result.style.background = 'var(--warning-color)';
+                } else {
+                    result.style.background = 'var(--gradient-primary)';
+                }
+            }
+        }
+
+        function calculateWater() {
+            const showerTime = parseFloat(document.getElementById('shower-time').value) || 0;
+            const washing = parseFloat(document.getElementById('washing').value) || 0;
+            
+            const showerUsage = showerTime * 9 * 365; // liters per year
+            const washingUsage = washing * 50 * 52; // liters per year
+            const total = showerUsage + washingUsage;
+            
+            const result = document.getElementById('water-result');
+            if (total > 0) {
+                result.textContent = `Sizning yillik suv sarfi: ${total.toLocaleString()} litr`;
+                result.classList.add('show');
+                
+                if (total > 50000) {
+                    result.style.background = 'var(--gradient-danger)';
+                } else if (total > 30000) {
+                    result.style.background = 'var(--warning-color)';
+                } else {
+                    result.style.background = 'var(--gradient-primary)';
+                }
+            }
+        }
+
+        function calculateWaste() {
+            const plasticBottles = parseFloat(document.getElementById('plastic-bottles').value) || 0;
+            const foodWaste = parseFloat(document.getElementById('food-waste').value) || 0;
+            
+            const plasticWeight = plasticBottles * 0.05 * 365; // kg per year
+            const foodWasteWeight = foodWaste * 52; // kg per year
+            const total = plasticWeight + foodWasteWeight;
+            
+            const result = document.getElementById('waste-result');
+            if (total > 0) {
+                result.textContent = `Sizning yillik chiqindi: ${total.toFixed(1)} kg`;
+                result.classList.add('show');
+                
+                if (total > 200) {
+                    result.style.background = 'var(--gradient-danger)';
+                } else if (total > 100) {
+                    result.style.background = 'var(--warning-color)';
+                } else {
+                    result.style.background = 'var(--gradient-primary)';
+                }
+            }
+        }
+
+        // Enhanced Scroll Animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const windowHeight = window.innerHeight;
+            
+            elements.forEach((element, index) => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    setTimeout(() => {
+                        element.classList.add('animated');
+                    }, index * 100);
+                }
+            });
+        }
+
+        function addStaggerAnimation() {
+            const cards = document.querySelectorAll('.card');
+            const stats = document.querySelectorAll('.stat-card');
+            
+            cards.forEach((card, index) => {
+                card.style.setProperty('--delay', `${index * 0.15}s`);
+                card.classList.add('stagger-animation');
+            });
+            
+            stats.forEach((stat, index) => {
+                stat.style.setProperty('--delay', `${index * 0.2}s`);
+                stat.classList.add('stagger-animation');
+            });
+        }
+
+        // Enhanced Notification System
+        function showNotification(message, type = 'info') {
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(notification => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => notification.remove(), 300);
+            });
+            
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 400);
+            }, 6000);
+            
+            notification.addEventListener('click', () => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.remove();
+                    }
+                }, 400);
+            });
+        }
+
+        // Particle System
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            setInterval(() => {
+                if (particleCount < 15) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                    particle.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    particlesContainer.appendChild(particle);
+                    particleCount++;
+                    
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.remove();
+                            particleCount--;
+                        }
+                    }, 25000);
+                }
+            }, 2000);
+        }
+
+        // Header Scroll Effect
+        function handleHeaderScroll() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        // Initialize Everything
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[v0] 🌱 Initializing advanced ecology website...');
+            
+            loadTheme();
+            animateOnScroll();
+            addStaggerAnimation();
+            createParticles();
+            startLiveCounters();
+            
+            window.addEventListener('scroll', () => {
+                handleHeaderScroll();
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(animateOnScroll, 10);
+            });
+            
+            window.addEventListener('resize', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    animateOnScroll();
+                    addStaggerAnimation();
+                }, 250);
+            });
+            
+            document.addEventListener('click', (e) => {
+                const navLinks = document.querySelector('.nav-links');
+                const menuBtn = document.querySelector('.mobile-menu-btn');
+                
+                if (navLinks.classList.contains('active') && 
+                    !navLinks.contains(e.target) && 
+                    !menuBtn.contains(e.target)) {
+                    closeMobileMenu();
+                }
+            });
+            
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+                showNotification('🌍 Ekologiya Markazi saytiga xush kelibsiz! Tabiatni birgalikda asraylik.', 'success');
+            }, 1000);
+            
+            console.log('[v0] ✅ Advanced ecology website initialized successfully!');
+        });
+
+        // Export functions for global access
+        window.EcologyWebsite = {
+            showSection,
+            toggleTheme,
+            toggleMobileMenu,
+            handleSubmit,
+            showNotification,
+            calculateCarbon,
+            calculateWater,
+            calculateWaste
+        };
+    </script>
+</body>
+</html>
